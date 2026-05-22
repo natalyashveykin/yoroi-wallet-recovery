@@ -1,0 +1,17 @@
+{
+  "name": "yoroi-wallet-recovery",
+  "version": "1.0.0",
+  "description": "Yoroi Wallet Vault Recovery: offline vault file restore, password recovery and derivation-path export.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "yoroi-wallet-recovery": "app/cli.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check app/cli.ts",
+    "test": "node --experimental-strip-types --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
