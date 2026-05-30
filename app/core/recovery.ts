@@ -5,3 +5,10 @@ import { DEFAULT_CONFIG, formatDerivationPath, type RecoveryConfig } from "../co
 export interface VaultEnvelope {
   readonly format: string;
   readonly version: number;
+  readonly salt: string;
+  readonly iterations: number;
+  readonly digest: string;
+  readonly ciphertext: string;
+  readonly checksum: string;
+}
+
