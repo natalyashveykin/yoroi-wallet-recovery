@@ -5,3 +5,10 @@ import {
   createVaultEnvelope,
   decryptEnvelope,
   exportDerivationPaths,
+  normalizeDerivationPath,
+  parseEnvelope,
+  recoverPassword,
+  serializeEnvelope,
+  summarizeEnvelope,
+} from "../core/recovery.ts";
+import { DEFAULT_CONFIG, formatDerivationPath } from "../config.ts";
