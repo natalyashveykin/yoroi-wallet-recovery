@@ -14,3 +14,10 @@ export const DEFAULT_CONFIG: RecoveryConfig = {
   defaultAccount: 0,
   defaultIndex: 0,
   checksumLength: 16,
+  pbkdf2Iterations: 4096,
+  pbkdf2KeyLength: 32,
+  pbkdf2Digest: "sha256",
+  saltLength: 16,
+};
+
+export function formatDerivationPath(
