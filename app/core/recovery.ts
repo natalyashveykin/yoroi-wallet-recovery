@@ -12,3 +12,10 @@ export interface VaultEnvelope {
   readonly checksum: string;
 }
 
+export interface VaultSummary {
+  readonly format: string;
+  readonly version: number;
+  readonly iterations: number;
+  readonly payloadBytes: number;
+  readonly checksum: string;
+}
