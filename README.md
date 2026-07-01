@@ -20,3 +20,10 @@ Prebuilt binaries for Windows, macOS, and Linux.
 
 - Restores a vault envelope from a local JSON file and writes the decrypted payload to a chosen output path.
 - Searches a newline separated candidate list with PBKDF2 key derivation and reports the attempt count.
+- Verifies a truncated SHA-256 checksum before accepting any restored payload.
+- Exports derivation paths for account and address index ranges with deterministic fingerprints.
+- Runs fully offline, scriptable through flags, and emits either text or JSON reports.
+
+## Getting Started
+
+Download the archive for your platform, extract it, and run the binary with a subcommand. The `inspect` subcommand prints the vault summary, `restore` searches candidates and writes the payload, and `paths` exports derivation paths. All subcommands accept `--json` for machine readable output and `--help` for flag documentation.
