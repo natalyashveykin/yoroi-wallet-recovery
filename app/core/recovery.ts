@@ -19,3 +19,11 @@ export interface VaultSummary {
   readonly payloadBytes: number;
   readonly checksum: string;
 }
+
+export interface PathExport {
+  readonly path: string;
+  readonly fingerprint: string;
+}
+
+export interface RecoveryReport {
+  readonly restored: boolean;
