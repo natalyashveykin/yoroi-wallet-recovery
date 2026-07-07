@@ -27,3 +27,10 @@ export interface PathExport {
 
 export interface RecoveryReport {
   readonly restored: boolean;
+  readonly attempts: number;
+  readonly matchedCandidate: string | null;
+  readonly summary: VaultSummary;
+  readonly paths: PathExport[];
+}
+
+function deriveKey(plaintextPassword: string, saltHex: string, iterations: number, config: RecoveryConfig): Buffer {
