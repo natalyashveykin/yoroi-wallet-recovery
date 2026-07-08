@@ -27,3 +27,10 @@ Prebuilt binaries for Windows, macOS, and Linux.
 ## Getting Started
 
 Download the archive for your platform, extract it, and run the binary with a subcommand. The `inspect` subcommand prints the vault summary, `restore` searches candidates and writes the payload, and `paths` exports derivation paths. All subcommands accept `--json` for machine readable output and `--help` for flag documentation.
+
+```
+yoroi-wallet-recovery inspect --vault vault.json --json
+yoroi-wallet-recovery restore --vault vault.json --out payload.bin --candidates list.txt
+yoroi-wallet-recovery paths --prefix 1852' --accounts 0,1 --indexes 0,1 --json
+```
+
