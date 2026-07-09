@@ -12,3 +12,10 @@ import {
   summarizeEnvelope,
 } from "../core/recovery.ts";
 import { DEFAULT_CONFIG, formatDerivationPath } from "../config.ts";
+
+test("vault envelope round trips through JSON and verifies checksum", () => {
+  const payload = Buffer.from("yoroi vault payload", "utf8");
+  const envelope = createVaultEnvelope(payload, "correct horse", DEFAULT_CONFIG);
+  const restored = parseEnvelope(serializeEnvelope(envelope));
+  const decrypted = decryptEnvelope(restored, "correct horse", DEFAULT_CONFIG);
+  assert.notEqual(decrypted, null);
