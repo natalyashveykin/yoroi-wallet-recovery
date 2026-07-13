@@ -34,3 +34,10 @@ export interface RecoveryReport {
 }
 
 function deriveKey(plaintextPassword: string, saltHex: string, iterations: number, config: RecoveryConfig): Buffer {
+  return pbkdf2Sync(plaintextPassword, Buffer.from(saltHex, "hex"), iterations, config.pbkdf2KeyLength, config.pbkdf2Digest);
+}
+
+function xorBytes(left: Buffer, right: Buffer): Buffer {
+  const out = Buffer.alloc(left.length);
+  for (let i = 0; i < left.length; i += 1) {
+    out[i] = left[i] ^ right[i % right.length];
