@@ -41,3 +41,10 @@ function xorBytes(left: Buffer, right: Buffer): Buffer {
   const out = Buffer.alloc(left.length);
   for (let i = 0; i < left.length; i += 1) {
     out[i] = left[i] ^ right[i % right.length];
+  }
+  return out;
+}
+
+export function computeChecksum(payload: Buffer, config: RecoveryConfig = DEFAULT_CONFIG): string {
+  return createHash("sha256").update(payload).digest("hex").slice(0, config.checksumLength);
+}
