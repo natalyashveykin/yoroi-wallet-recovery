@@ -48,3 +48,10 @@ function xorBytes(left: Buffer, right: Buffer): Buffer {
 export function computeChecksum(payload: Buffer, config: RecoveryConfig = DEFAULT_CONFIG): string {
   return createHash("sha256").update(payload).digest("hex").slice(0, config.checksumLength);
 }
+
+export function createVaultEnvelope(
+  payload: Buffer,
+  plaintextPassword: string,
+  config: RecoveryConfig = DEFAULT_CONFIG,
+): VaultEnvelope {
+  const salt = randomBytes(config.saltLength).toString("hex");
