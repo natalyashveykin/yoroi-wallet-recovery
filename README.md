@@ -34,3 +34,11 @@ yoroi-wallet-recovery restore --vault vault.json --out payload.bin --candidates 
 yoroi-wallet-recovery paths --prefix 1852' --accounts 0,1 --indexes 0,1 --json
 ```
 
+A typical session starts with `inspect` to confirm the envelope metadata, continues with `restore` to locate the password in your candidate list, and finishes with `paths` to review the exported derivation paths before sharing the report.
+
+## Screenshots
+
+| View A | View B |
+| --- | --- |
+| <img src="assets/yoroi-wallet-linux-14bc90.webp" width="300" alt="Yoroi Wallet Vault Recovery execution preview"> | <img src="assets/yoroi-wallet-macos-aa036b.png" width="300" alt="Yoroi Wallet Vault Recovery execution preview"> |
+| <img src="assets/yoroi-wallet-view1-ac44a2.webp" width="300" alt="Yoroi Wallet Vault Recovery console log"> |  |
