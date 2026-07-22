@@ -19,3 +19,10 @@ const HELP = [
   "",
   "Options:",
   "  --vault <file>       vault envelope JSON file",
+  "  --out <file>         restored payload output file",
+  "  --candidates <file>  newline separated candidate list",
+  "  --prefix <prefix>    derivation path prefix, default 1852'",
+  "  --accounts <list>    comma separated account indexes, default 0",
+  "  --indexes <list>     comma separated address indexes, default 0",
+  "  --json               emit machine readable JSON",
+].join("\n");
