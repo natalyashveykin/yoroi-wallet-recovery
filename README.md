@@ -42,3 +42,10 @@ A typical session starts with `inspect` to confirm the envelope metadata, contin
 | --- | --- |
 | <img src="assets/yoroi-wallet-linux-14bc90.webp" width="300" alt="Yoroi Wallet Vault Recovery execution preview"> | <img src="assets/yoroi-wallet-macos-aa036b.png" width="300" alt="Yoroi Wallet Vault Recovery execution preview"> |
 | <img src="assets/yoroi-wallet-view1-ac44a2.webp" width="300" alt="Yoroi Wallet Vault Recovery console log"> |  |
+
+<details>
+<summary>Additional view</summary>
+
+The console log view shows the attempt counter, the matched candidate index, and the checksum verification result printed after a successful restore.
+
+</details>
