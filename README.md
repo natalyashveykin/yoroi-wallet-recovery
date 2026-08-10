@@ -49,3 +49,10 @@ A typical session starts with `inspect` to confirm the envelope metadata, contin
 The console log view shows the attempt counter, the matched candidate index, and the checksum verification result printed after a successful restore.
 
 </details>
+
+## Project Structure
+
+```
+yoroi-wallet-recovery/
+  package.json
+  tsconfig.json
