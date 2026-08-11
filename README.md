@@ -56,3 +56,11 @@ The console log view shows the attempt counter, the matched candidate index, and
 yoroi-wallet-recovery/
   package.json
   tsconfig.json
+  .gitignore
+  app/cli.ts
+  app/core/recovery.ts
+  app/config.ts
+  app/__tests__/core.test.ts
+```
+
+Run the local checks with `node --experimental-strip-types --check app/cli.ts` and `node --experimental-strip-types --test`.
