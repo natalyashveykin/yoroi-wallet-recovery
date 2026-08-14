@@ -26,3 +26,10 @@ const HELP = [
   "  --indexes <list>     comma separated address indexes, default 0",
   "  --json               emit machine readable JSON",
 ].join("\n");
+
+function parseNumberList(raw: string): number[] {
+  return raw
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0)
+    .map((item) => {
