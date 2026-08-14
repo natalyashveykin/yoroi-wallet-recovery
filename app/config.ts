@@ -21,3 +21,11 @@ export const DEFAULT_CONFIG: RecoveryConfig = {
 };
 
 export function formatDerivationPath(
+  prefix: string,
+  account: number,
+  index: number,
+  config: RecoveryConfig = DEFAULT_CONFIG,
+): string {
+  const normalizedPrefix = prefix.replace(/\/+$/, "");
+  return `${normalizedPrefix}/${account}'/${index}`;
+}
