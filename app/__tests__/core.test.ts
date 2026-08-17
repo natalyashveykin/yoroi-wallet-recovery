@@ -19,3 +19,10 @@ test("vault envelope round trips through JSON and verifies checksum", () => {
   const restored = parseEnvelope(serializeEnvelope(envelope));
   const decrypted = decryptEnvelope(restored, "correct horse", DEFAULT_CONFIG);
   assert.notEqual(decrypted, null);
+  assert.deepEqual(decrypted, payload);
+  assert.equal(decryptEnvelope(restored, "wrong horse", DEFAULT_CONFIG), null);
+  const summary = summarizeEnvelope(restored, DEFAULT_CONFIG);
+  assert.equal(summary.payloadBytes, payload.length);
+});
+
+test("password recovery finds the matching candidate and rejects others", () => {
