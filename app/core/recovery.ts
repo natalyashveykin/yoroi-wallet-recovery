@@ -55,3 +55,10 @@ export function createVaultEnvelope(
   config: RecoveryConfig = DEFAULT_CONFIG,
 ): VaultEnvelope {
   const salt = randomBytes(config.saltLength).toString("hex");
+  const key = deriveKey(plaintextPassword, salt, config.pbkdf2Iterations, config);
+  const ciphertext = xorBytes(payload, key).toString("hex");
+  return {
+    format: "yoroi-vault",
+    version: 1,
+    salt,
+    iterations: config.pbkdf2Iterations,
