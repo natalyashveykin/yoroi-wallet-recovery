@@ -26,3 +26,10 @@ test("vault envelope round trips through JSON and verifies checksum", () => {
 });
 
 test("password recovery finds the matching candidate and rejects others", () => {
+  const payload = Buffer.from("restore me", "utf8");
+  const envelope = createVaultEnvelope(payload, "alpha-beta", DEFAULT_CONFIG);
+  const result = recoverPassword(envelope, ["gamma", "delta", "alpha-beta"], DEFAULT_CONFIG);
+  assert.equal(result.matched, "alpha-beta");
+  assert.equal(result.attempts, 3);
+  assert.deepEqual(result.payload, payload);
+  const missed = recoverPassword(envelope, ["gamma", "delta"], DEFAULT_CONFIG);
