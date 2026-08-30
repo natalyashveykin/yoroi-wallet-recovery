@@ -33,3 +33,10 @@ function parseNumberList(raw: string): number[] {
     .map((item) => item.trim())
     .filter((item) => item.length > 0)
     .map((item) => {
+      const value = Number.parseInt(item, 10);
+      if (!Number.isInteger(value) || value < 0) {
+        throw new Error(`invalid index value: ${item}`);
+      }
+      return value;
+    });
+}
