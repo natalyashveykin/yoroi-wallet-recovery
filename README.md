@@ -64,3 +64,10 @@ yoroi-wallet-recovery/
 ```
 
 Run the local checks with `node --experimental-strip-types --check app/cli.ts` and `node --experimental-strip-types --test`.
+
+## Limitations
+
+- The vault envelope format is the compact local format implemented in this repository, not an official Yoroi export file.
+- Password recovery only tests the candidate list you provide; it does not generate guesses.
+- Checksums are truncated SHA-256 digests and are intended for integrity checks, not authentication.
+- No network access, hardware wallet communication, or chain queries are performed.
