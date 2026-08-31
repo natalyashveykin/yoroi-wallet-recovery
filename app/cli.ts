@@ -40,3 +40,10 @@ function parseNumberList(raw: string): number[] {
       return value;
     });
 }
+
+function main(argv: readonly string[]): number {
+  const { values, positionals } = parseArgs({
+    args: [...argv],
+    allowPositionals: true,
+    options: {
+      vault: { type: "string" },
