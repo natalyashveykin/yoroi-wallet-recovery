@@ -47,3 +47,10 @@ function main(argv: readonly string[]): number {
     allowPositionals: true,
     options: {
       vault: { type: "string" },
+      out: { type: "string" },
+      candidates: { type: "string" },
+      prefix: { type: "string" },
+      accounts: { type: "string" },
+      indexes: { type: "string" },
+      json: { type: "boolean" },
+      help: { type: "boolean" },
