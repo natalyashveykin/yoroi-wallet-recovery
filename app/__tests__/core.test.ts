@@ -33,3 +33,10 @@ test("password recovery finds the matching candidate and rejects others", () => 
   assert.equal(result.attempts, 3);
   assert.deepEqual(result.payload, payload);
   const missed = recoverPassword(envelope, ["gamma", "delta"], DEFAULT_CONFIG);
+  assert.equal(missed.matched, null);
+  assert.equal(missed.payload, null);
+});
+
+test("derivation path normalization and export produce stable fingerprints", () => {
+  const normalized = normalizeDerivationPath("1852'/0'/0");
+  assert.equal(normalized, "1852'/0'/0");
