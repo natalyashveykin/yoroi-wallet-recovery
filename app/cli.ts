@@ -54,3 +54,10 @@ function main(argv: readonly string[]): number {
       indexes: { type: "string" },
       json: { type: "boolean" },
       help: { type: "boolean" },
+    },
+  });
+
+  const command = positionals[0] ?? "help";
+  if (values.help === true || command === "help") {
+    process.stdout.write(`${HELP}\n`);
+    return 0;
