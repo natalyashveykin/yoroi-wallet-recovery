@@ -40,3 +40,10 @@ test("password recovery finds the matching candidate and rejects others", () => 
 test("derivation path normalization and export produce stable fingerprints", () => {
   const normalized = normalizeDerivationPath("1852'/0'/0");
   assert.equal(normalized, "1852'/0'/0");
+  assert.equal(formatDerivationPath("1852'", 1, 2, DEFAULT_CONFIG), "1852'/1'/2");
+  const exported = exportDerivationPaths("1852'", [0, 1], [0], DEFAULT_CONFIG);
+  assert.equal(exported.length, 2);
+  const expected = createHash("sha256").update("1852'/0'/0").digest("hex").slice(0, DEFAULT_CONFIG.checksumLength);
+  assert.equal(exported[0].fingerprint, expected);
+  assert.throws(() => normalizeDerivationPath("not-a-path"));
+});
