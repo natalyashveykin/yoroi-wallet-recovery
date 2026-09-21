@@ -61,3 +61,10 @@ function main(argv: readonly string[]): number {
   if (values.help === true || command === "help") {
     process.stdout.write(`${HELP}\n`);
     return 0;
+  }
+
+  if (command === "inspect") {
+    if (typeof values.vault !== "string") {
+      throw new Error("inspect requires --vault <file>");
+    }
+    const envelope = parseEnvelope(readText(values.vault));
