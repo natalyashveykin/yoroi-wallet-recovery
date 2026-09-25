@@ -62,3 +62,11 @@ export function createVaultEnvelope(
     version: 1,
     salt,
     iterations: config.pbkdf2Iterations,
+    digest: config.pbkdf2Digest,
+    ciphertext,
+    checksum: computeChecksum(payload, config),
+  };
+}
+
+export function serializeEnvelope(envelope: VaultEnvelope): string {
+  return JSON.stringify(envelope, null, 2);
