@@ -68,3 +68,11 @@ function main(argv: readonly string[]): number {
       throw new Error("inspect requires --vault <file>");
     }
     const envelope = parseEnvelope(readText(values.vault));
+    const summary = summarizeEnvelope(envelope, DEFAULT_CONFIG);
+    process.stdout.write(values.json === true ? `${JSON.stringify(summary)}\n` : `${JSON.stringify(summary, null, 2)}\n`);
+    return 0;
+  }
+
+  if (command === "restore") {
+    if (typeof values.vault !== "string" || typeof values.out !== "string" || typeof values.candidates !== "string") {
+      throw new Error("restore requires --vault, --out and --candidates");
