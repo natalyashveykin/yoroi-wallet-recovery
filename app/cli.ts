@@ -76,3 +76,10 @@ function main(argv: readonly string[]): number {
   if (command === "restore") {
     if (typeof values.vault !== "string" || typeof values.out !== "string" || typeof values.candidates !== "string") {
       throw new Error("restore requires --vault, --out and --candidates");
+    }
+    const candidates = readText(values.candidates)
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0);
+    const report = restoreVaultFile(values.vault, values.out, candidates, DEFAULT_CONFIG);
+    process.stdout.write(values.json === true ? `${JSON.stringify(report)}\n` : formatReport(report));
