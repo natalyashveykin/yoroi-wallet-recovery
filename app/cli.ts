@@ -83,3 +83,10 @@ function main(argv: readonly string[]): number {
       .filter((line) => line.length > 0);
     const report = restoreVaultFile(values.vault, values.out, candidates, DEFAULT_CONFIG);
     process.stdout.write(values.json === true ? `${JSON.stringify(report)}\n` : formatReport(report));
+    return report.restored ? 0 : 2;
+  }
+
+  if (command === "paths") {
+    const prefix = typeof values.prefix === "string" ? values.prefix : DEFAULT_CONFIG.defaultPathPrefix;
+    const accounts = typeof values.accounts === "string" ? parseNumberList(values.accounts) : [DEFAULT_CONFIG.defaultAccount];
+    const indexes = typeof values.indexes === "string" ? parseNumberList(values.indexes) : [DEFAULT_CONFIG.defaultIndex];
