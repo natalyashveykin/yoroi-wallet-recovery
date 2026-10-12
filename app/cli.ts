@@ -90,3 +90,10 @@ function main(argv: readonly string[]): number {
     const prefix = typeof values.prefix === "string" ? values.prefix : DEFAULT_CONFIG.defaultPathPrefix;
     const accounts = typeof values.accounts === "string" ? parseNumberList(values.accounts) : [DEFAULT_CONFIG.defaultAccount];
     const indexes = typeof values.indexes === "string" ? parseNumberList(values.indexes) : [DEFAULT_CONFIG.defaultIndex];
+    const exported = exportDerivationPaths(prefix, accounts, indexes, DEFAULT_CONFIG);
+    process.stdout.write(values.json === true ? `${JSON.stringify(exported)}\n` : exported.map((item) => `${item.path} ${item.fingerprint}`).join("\n") + "\n");
+    return 0;
+  }
+
+  throw new Error(`unknown command: ${command}`);
+}
