@@ -70,3 +70,10 @@ export function createVaultEnvelope(
 
 export function serializeEnvelope(envelope: VaultEnvelope): string {
   return JSON.stringify(envelope, null, 2);
+}
+
+export function parseEnvelope(raw: string): VaultEnvelope {
+  const parsed = JSON.parse(raw) as Partial<VaultEnvelope>;
+  if (parsed.format !== "yoroi-vault" || typeof parsed.version !== "number") {
+    throw new Error("unsupported vault envelope format");
+  }
