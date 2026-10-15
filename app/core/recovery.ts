@@ -77,3 +77,10 @@ export function parseEnvelope(raw: string): VaultEnvelope {
   if (parsed.format !== "yoroi-vault" || typeof parsed.version !== "number") {
     throw new Error("unsupported vault envelope format");
   }
+  if (typeof parsed.salt !== "string" || typeof parsed.ciphertext !== "string") {
+    throw new Error("vault envelope is missing encrypted fields");
+  }
+  if (typeof parsed.iterations !== "number" || typeof parsed.digest !== "string") {
+    throw new Error("vault envelope is missing key derivation parameters");
+  }
+  if (typeof parsed.checksum !== "string") {
