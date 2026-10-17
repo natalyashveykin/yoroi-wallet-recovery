@@ -97,3 +97,10 @@ function main(argv: readonly string[]): number {
 
   throw new Error(`unknown command: ${command}`);
 }
+
+function readText(path: string): string {
+  return readFileSyncUtf8(path);
+}
+
+function readFileSyncUtf8(path: string): string {
+  const { readFileSync } = requireNodeFs();
