@@ -84,3 +84,10 @@ export function parseEnvelope(raw: string): VaultEnvelope {
     throw new Error("vault envelope is missing key derivation parameters");
   }
   if (typeof parsed.checksum !== "string") {
+    throw new Error("vault envelope is missing checksum");
+  }
+  return {
+    format: parsed.format,
+    version: parsed.version,
+    salt: parsed.salt,
+    iterations: parsed.iterations,
