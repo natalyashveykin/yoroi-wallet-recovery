@@ -91,3 +91,10 @@ export function parseEnvelope(raw: string): VaultEnvelope {
     version: parsed.version,
     salt: parsed.salt,
     iterations: parsed.iterations,
+    digest: parsed.digest,
+    ciphertext: parsed.ciphertext,
+    checksum: parsed.checksum,
+  };
+}
+
+export function decryptEnvelope(
