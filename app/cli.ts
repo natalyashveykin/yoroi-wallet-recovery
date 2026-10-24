@@ -111,3 +111,10 @@ function requireNodeFs(): typeof import("node:fs") {
   return globalThis.__yoroiFs ?? loadFs();
 }
 
+function loadFs(): typeof import("node:fs") {
+  return fsModule;
+}
+
+function formatReport(report: ReturnType<typeof restoreVaultFile>): string {
+  const lines = [
+    `restored: ${report.restored}`,
