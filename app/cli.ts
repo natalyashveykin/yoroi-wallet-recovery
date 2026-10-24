@@ -104,3 +104,10 @@ function readText(path: string): string {
 
 function readFileSyncUtf8(path: string): string {
   const { readFileSync } = requireNodeFs();
+  return readFileSync(path, "utf8");
+}
+
+function requireNodeFs(): typeof import("node:fs") {
+  return globalThis.__yoroiFs ?? loadFs();
+}
+
