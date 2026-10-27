@@ -118,3 +118,10 @@ function loadFs(): typeof import("node:fs") {
 function formatReport(report: ReturnType<typeof restoreVaultFile>): string {
   const lines = [
     `restored: ${report.restored}`,
+    `attempts: ${report.attempts}`,
+    `matched: ${report.matchedCandidate === null ? "none" : report.matchedCandidate}`,
+    `payloadBytes: ${report.summary.payloadBytes}`,
+  ];
+  for (const entry of report.paths) {
+    lines.push(`path: ${entry.path} fingerprint: ${entry.fingerprint}`);
+  }
