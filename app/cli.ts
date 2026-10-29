@@ -125,3 +125,10 @@ function formatReport(report: ReturnType<typeof restoreVaultFile>): string {
   for (const entry of report.paths) {
     lines.push(`path: ${entry.path} fingerprint: ${entry.fingerprint}`);
   }
+  return `${lines.join("\n")}\n`;
+}
+
+const fsModule = await import("node:fs");
+
+try {
+  process.exitCode = main(process.argv.slice(2));
