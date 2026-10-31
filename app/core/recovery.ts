@@ -98,3 +98,10 @@ export function parseEnvelope(raw: string): VaultEnvelope {
 }
 
 export function decryptEnvelope(
+  envelope: VaultEnvelope,
+  plaintextPassword: string,
+  config: RecoveryConfig = DEFAULT_CONFIG,
+): Buffer | null {
+  const ciphertext = Buffer.from(envelope.ciphertext, "hex");
+  const key = deriveKey(plaintextPassword, envelope.salt, envelope.iterations, config);
+  const payload = xorBytes(ciphertext, key);
