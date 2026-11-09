@@ -105,3 +105,10 @@ export function decryptEnvelope(
   const ciphertext = Buffer.from(envelope.ciphertext, "hex");
   const key = deriveKey(plaintextPassword, envelope.salt, envelope.iterations, config);
   const payload = xorBytes(ciphertext, key);
+  if (computeChecksum(payload, config) !== envelope.checksum) {
+    return null;
+  }
+  return payload;
+}
+
+export function summarizeEnvelope(envelope: VaultEnvelope, config: RecoveryConfig = DEFAULT_CONFIG): VaultSummary {
