@@ -132,3 +132,10 @@ const fsModule = await import("node:fs");
 
 try {
   process.exitCode = main(process.argv.slice(2));
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  process.stderr.write(`error: ${message}\n`);
+  process.exitCode = 1;
+}
+
+export { parseEnvelope, recoverPassword, serializeEnvelope };
