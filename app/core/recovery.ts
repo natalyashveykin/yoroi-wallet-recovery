@@ -112,3 +112,11 @@ export function decryptEnvelope(
 }
 
 export function summarizeEnvelope(envelope: VaultEnvelope, config: RecoveryConfig = DEFAULT_CONFIG): VaultSummary {
+  const payloadBytes = Buffer.from(envelope.ciphertext, "hex").length;
+  return {
+    format: envelope.format,
+    version: envelope.version,
+    iterations: envelope.iterations,
+    payloadBytes,
+    checksum: computeChecksum(Buffer.alloc(payloadBytes), config),
+  };
