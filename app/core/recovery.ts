@@ -120,3 +120,10 @@ export function summarizeEnvelope(envelope: VaultEnvelope, config: RecoveryConfi
     payloadBytes,
     checksum: computeChecksum(Buffer.alloc(payloadBytes), config),
   };
+}
+
+export function recoverPassword(
+  envelope: VaultEnvelope,
+  candidates: readonly string[],
+  config: RecoveryConfig = DEFAULT_CONFIG,
+): { matched: string | null; attempts: number; payload: Buffer | null } {
