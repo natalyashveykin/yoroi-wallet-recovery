@@ -134,3 +134,10 @@ export function recoverPassword(
     if (payload !== null) {
       return { matched: candidate, attempts, payload };
     }
+  }
+  return { matched: null, attempts, payload: null };
+}
+
+export function normalizeDerivationPath(path: string): string {
+  const trimmed = path.trim().replace(/\/+$/, "");
+  if (!/^[0-9]+'?\/[0-9]+'?\/[0-9]+'?$/.test(trimmed)) {
