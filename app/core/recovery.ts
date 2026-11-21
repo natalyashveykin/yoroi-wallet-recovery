@@ -127,3 +127,10 @@ export function recoverPassword(
   candidates: readonly string[],
   config: RecoveryConfig = DEFAULT_CONFIG,
 ): { matched: string | null; attempts: number; payload: Buffer | null } {
+  let attempts = 0;
+  for (const candidate of candidates) {
+    attempts += 1;
+    const payload = decryptEnvelope(envelope, candidate, config);
+    if (payload !== null) {
+      return { matched: candidate, attempts, payload };
+    }
