@@ -141,3 +141,10 @@ export function recoverPassword(
 export function normalizeDerivationPath(path: string): string {
   const trimmed = path.trim().replace(/\/+$/, "");
   if (!/^[0-9]+'?\/[0-9]+'?\/[0-9]+'?$/.test(trimmed)) {
+    throw new Error(`invalid derivation path: ${path}`);
+  }
+  return trimmed;
+}
+
+export function exportDerivationPaths(
+  prefix: string,
