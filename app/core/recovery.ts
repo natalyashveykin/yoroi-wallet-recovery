@@ -148,3 +148,10 @@ export function normalizeDerivationPath(path: string): string {
 
 export function exportDerivationPaths(
   prefix: string,
+  accounts: readonly number[],
+  indexes: readonly number[],
+  config: RecoveryConfig = DEFAULT_CONFIG,
+): PathExport[] {
+  const result: PathExport[] = [];
+  for (const account of accounts) {
+    for (const index of indexes) {
