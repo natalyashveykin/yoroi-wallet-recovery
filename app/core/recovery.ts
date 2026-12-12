@@ -163,3 +163,10 @@ export function exportDerivationPaths(
   return result;
 }
 
+export function restoreVaultFile(
+  inputPath: string,
+  outputPath: string,
+  candidates: readonly string[],
+  config: RecoveryConfig = DEFAULT_CONFIG,
+): RecoveryReport {
+  const envelope = parseEnvelope(readFileSync(inputPath, "utf8"));
