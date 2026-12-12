@@ -155,3 +155,11 @@ export function exportDerivationPaths(
   const result: PathExport[] = [];
   for (const account of accounts) {
     for (const index of indexes) {
+      const path = formatDerivationPath(prefix, account, index, config);
+      const fingerprint = createHash("sha256").update(path).digest("hex").slice(0, config.checksumLength);
+      result.push({ path, fingerprint });
+    }
+  }
+  return result;
+}
+
