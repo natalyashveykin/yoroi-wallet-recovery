@@ -170,3 +170,10 @@ export function restoreVaultFile(
   config: RecoveryConfig = DEFAULT_CONFIG,
 ): RecoveryReport {
   const envelope = parseEnvelope(readFileSync(inputPath, "utf8"));
+  const recovery = recoverPassword(envelope, candidates, config);
+  const summary = summarizeEnvelope(envelope, config);
+  const paths = exportDerivationPaths(config.defaultPathPrefix, [config.defaultAccount], [config.defaultIndex], config);
+  if (recovery.payload !== null) {
+    writeFileSync(outputPath, recovery.payload);
+  }
+  return {
