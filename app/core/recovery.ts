@@ -177,3 +177,10 @@ export function restoreVaultFile(
     writeFileSync(outputPath, recovery.payload);
   }
   return {
+    restored: recovery.payload !== null,
+    attempts: recovery.attempts,
+    matchedCandidate: recovery.matched,
+    summary,
+    paths,
+  };
+}
